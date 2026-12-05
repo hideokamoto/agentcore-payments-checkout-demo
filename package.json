@@ -1,0 +1,11 @@
+{
+  "name": "agentcore-payments-checkout-demo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm --filter agentcore-checkout-app run build",
+    "synth": "pnpm --filter agentcore-checkout-infra run cdk synth",
+    "deploy": "pnpm --filter agentcore-checkout-infra run cdk deploy --require-approval never"
+  }
+}

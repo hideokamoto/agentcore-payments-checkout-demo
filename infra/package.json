@@ -1,0 +1,19 @@
+{
+  "name": "agentcore-checkout-infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aws-cdk": "^2.1115.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}
