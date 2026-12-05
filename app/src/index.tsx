@@ -14,8 +14,9 @@ import {
 const PAYMENT_MANAGER_ARN = process.env.PAYMENT_MANAGER_ARN ?? ''
 const PAYMENT_CONNECTOR_ID = process.env.PAYMENT_CONNECTOR_ID ?? ''
 const USER_ID = process.env.USER_ID ?? 'demo-buyer'
-// Stripe publishable keys are public by design; the payments API does not
-// return one in partnerIntentData, so the app supplies it to the client.
+// Stripe publishable keys are public by design. InitiatePaymentIntent returns
+// one in partnerIntentData only when it is registered on the credential
+// provider; the app supplies it as a fallback when the response lacks one.
 const STRIPE_PUBLISHABLE_KEY = process.env.STRIPE_PUBLISHABLE_KEY ?? ''
 const ITEM = { sku: 'TEST-ITEM', name: 'AgentCore Lab Tee', price: '25.00' }
 
