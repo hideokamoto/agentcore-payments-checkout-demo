@@ -50,7 +50,7 @@ The stack outputs `CheckoutUrl` — open it, click 購入, approve in the widget
 Notes:
 
 - `STRIPE_RK` is written into the synthesized CFN template as a Secrets Manager secret value (visible via `cloudformation:GetTemplate`). Fine for test keys; for production, inject at deploy time or use a custom resource.
-- `STRIPE_PK` is optional. It is recorded on the credential provider and injected into `partnerIntentData` server-side, because `InitiatePaymentIntent` returns only `clientSecret`. Publishable keys are public by Stripe design.
+- `STRIPE_PK` is optional for the deploy, but the checkout page needs it to render the Payment Element. It is recorded on the credential provider as `PublishableKey`; per the [AgentCore docs](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-stripe.html), `InitiatePaymentIntent` then returns it in `partnerIntentData` alongside `clientSecret`. Without a registered publishable key, `partnerIntentData` contains only `clientSecret`. The app also sets it as `STRIPE_PUBLISHABLE_KEY` and fills `partnerIntentData.publishableKey` server-side when the response lacks one. Publishable keys are public by Stripe design.
 - The buyer approval URL expires in ~7 minutes and the payment mandate in ~15 — the app always issues a fresh approval URL right before use.
 
 ## Repository layout
